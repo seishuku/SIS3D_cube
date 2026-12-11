@@ -1,0 +1,20 @@
+CC = /opt/djgpp/bin/i586-pc-msdosdjgpp-gcc
+CFLAGS = -O3 -Wall
+
+LDFLAGS = -lm
+
+TARGET = cube.exe
+OBJS = cube.o sis3d.o
+
+all: $(TARGET)
+
+.PHONY: all clean
+
+$(TARGET): $(OBJS)
+	$(CC) $(OBJS) $(LDFLAGS) -o $@
+
+.c.o:
+	$(CC) $(CFLAGS) -c $< -o $@    
+
+clean:
+	rm -f *.o $(TARGET)
